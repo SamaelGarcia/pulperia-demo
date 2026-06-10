@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏪 Pulpería "La Bendición" - Demo Nube</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="icon">🏪</span>
+                <h1>Pulpería "La Bendición"</h1>
+            </div>
+            <p class="subtitle">Sistema de Ventas en la Nube | Demo de Contenedores y Serverless</p>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                Conectado a: <span id="api-status">Cargando...</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Panel de Ventas (Izquierda) -->
+            <div class="panel ventas-panel">
+                <h2>📝 Registrar Venta</h2>
+                
+                <div class="form-group">
+                    <label>Producto</label>
+                    <select id="producto-select">
+                        <option value="">-- Seleccionar producto --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Nombre del Producto</label>
+                    <input type="text" id="producto-nombre" placeholder="Ej: Café Molido">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Cantidad</label>
+                        <input type="number" id="cantidad" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Precio Unitario (L)</label>
+                        <input type="number" id="precio" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Vendedor</label>
+                    <input type="text" id="vendedor" placeholder="Nombre del vendedor">
+                </div>
+                
+                <div class="total-preview">
+                    <span>Subtotal:</span>
+                    <strong id="subtotal-preview">L 0.00</strong>
+                </div>
+                
+                <button id="btn-registrar" class="btn-primary">
+                    💾 Registrar Venta
+                </button>
+                
+                <div id="mensaje" class="mensaje"></div>
+            </div>
+
+            <!-- Panel de Reportes (Derecha) -->
+            <div class="panel reportes-panel">
+                <h2>📊 Reporte de Ventas</h2>
+                
+                <div class="report-controls">
+                    <button id="btn-actualizar" class="btn-secondary">
+                        🔄 Actualizar
+                    </button>
+                    <button id="btn-serverless" class="btn-serverless">
+                        ⚡ Cierre de Caja (Serverless)
+                    </button>
+                    <button id="btn-productos" class="btn-secondary">
+                        📋 Ver Productos
+                    </button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Ventas</span>
+                        <span id="total-ventas" class="stat-value">L 0.00</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Transacciones</span>
+                        <span id="total-transacciones" class="stat-value">0</span>
+                    </div>
+                </div>
+                
+                <div class="ventas-list">
+                    <h3>📋 Últimas Ventas</h3>
+                    <div id="lista-ventas" class="lista-ventas">
+                        <div class="empty-state">No hay ventas registradas</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de Información Técnica (para la demo) -->
+        <div class="tech-panel">
+            <h3>🖥️ Información Técnica (Demo)</h3>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <span class="tech-label">Contenedor ID:</span>
+                    <span id="contenedor-id" class="tech-value">-</span>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-label">API URL:</span>
+                    <span id="api-url" class="tech-value">-</span>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-label">Serverless:</span>
+                    <span id="serverless-status" class="tech-value">Listo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
