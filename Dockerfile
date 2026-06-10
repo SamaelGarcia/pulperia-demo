@@ -2,13 +2,13 @@ FROM node:18-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
+# Copiar package.json desde la carpeta backend
+COPY backend/package*.json ./
 
-# pg necesita algunas dependencias de build
-RUN apk add --no-cache python3 make g++
 RUN npm install
 
-COPY . .
+# Copiar todo el backend
+COPY backend/ ./
 
 EXPOSE 3000
 
