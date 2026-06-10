@@ -1,4 +1,4 @@
-// backend/index.js - Versión con PostgreSQL para Render
+// backend/index.js - Versión con PostgreSQL para Local y Render
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
@@ -11,20 +11,32 @@ app.use(cors());
 app.use(express.json());
 
 // ============================================
-// CONEXIÓN A POSTGRESQL EN RENDER
+// CONEXIÓN A POSTGRESQL (Local o Render)
 // ============================================
-// Render te da esta URL automáticamente como variable de entorno
-// Conexión a PostgreSQL (funciona tanto en local como en Render)
-// Conexión a PostgreSQL
-const pool = new Pool({
-  host: 'localhost',
-  port: 5432,
-  database: 'pulperia',
-  user: 'postgres',
-  password: '1234',
-});
+let pool;
 
-// Crear tablas si no existen (al iniciar)
+if (process.env.DATABASE_URL) {
+  // Estamos en Render (o en la nube)
+  pool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false }
+  });
+  console.log('✅ Conectando a PostgreSQL en la nube (Render)');
+} else {
+  // Estamos en local
+  pool = new Pool({
+    host: 'localhost',
+    port: 5432,
+    database: 'pulperia',
+    user: 'postgres',
+    password: '1234',
+  });
+  console.log('✅ Conectando a PostgreSQL local');
+}
+
+// ============================================
+// CREAR TABLAS E INSERTAR DATOS INICIALES
+// ============================================
 async function initDB() {
   try {
     // Tabla de productos
@@ -76,15 +88,16 @@ async function initDB() {
 }
 
 // ============================================
-// ENDPOINTS
+// ENDPOINTS DE LA API
 // ============================================
 
+// Ruta raíz
 app.get('/', (req, res) => {
   res.json({
     mensaje: '🏪 API de la Pulpería "La Bendición"',
-    estado: 'corriendo dentro de un contenedor Docker',
-    base_datos: 'PostgreSQL en Render',
-    tecnologias: ['Express', 'Docker', 'PostgreSQL', 'Render']
+    estado: 'corriendo en la nube',
+    base_datos: process.env.DATABASE_URL ? 'PostgreSQL en Render' : 'PostgreSQL local',
+    tecnologias: ['Express', 'PostgreSQL', 'Render']
   });
 });
 
@@ -139,14 +152,16 @@ app.get('/api/contenedor-info', (req, res) => {
     success: true,
     info: {
       contenedor_id: process.env.HOSTNAME || 'local',
-      plataforma: 'Render.com - Docker Container',
-      base_datos: 'PostgreSQL (Render)',
+      plataforma: process.env.DATABASE_URL ? 'Render.com' : 'Local',
+      base_datos: process.env.DATABASE_URL ? 'PostgreSQL (Render)' : 'PostgreSQL (Local)',
       node_version: process.version
     }
   });
 });
 
-// Iniciar servidor
+// ============================================
+// INICIAR SERVIDOR
+// ============================================
 initDB().then(() => {
   app.listen(PORT, () => {
     console.log(`
@@ -154,7 +169,7 @@ initDB().then(() => {
   🏪 Pulpería API - Demo de Contenedores
   ========================================
   Servidor corriendo en: http://localhost:${PORT}
-  Base de datos: PostgreSQL en Render ✅
+  Base de datos: ${process.env.DATABASE_URL ? 'PostgreSQL en Render ✅' : 'PostgreSQL local ✅'}
   Estado: Listo para la exposicion
   ========================================
     `);
